@@ -1,0 +1,37 @@
+﻿<Page x:Class="ManagementCompanyApp.Pages.PartnersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ManagementCompanyApp.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="PartnersPage">
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Список партнёров" FontSize="22" FontWeight="Bold" Margin="12" HorizontalAlignment="Center"/>
+
+        <Button Grid.Row="1" Content="Перейти к заявкам" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Right" Click="OpenRequests_Click"/>
+
+        <ListView Grid.Row="2" Name="PartnersList" SelectionMode="Single">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#ccc" BorderThickness="1" Padding="10">
+                            <StackPanel>
+                                <TextBlock Text="{Binding OwnerFullName}" FontWeight="Bold" FontSize="14"/>
+                                <TextBlock Text="{Binding Phone, StringFormat='Телефон: {0}'}" />
+                                <TextBlock Text="{Binding FlatNumber, StringFormat='Квартира: {0}'}" />
+                                <TextBlock Text="{Binding Address, StringFormat='Адрес: {0}'}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+    </Grid>
+</Page>

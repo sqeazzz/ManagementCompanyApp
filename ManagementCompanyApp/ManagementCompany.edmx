@@ -1,0 +1,667 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище ManagementCompDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Charge">
+          <Key>
+            <PropertyRef Name="ChargeId" />
+          </Key>
+          <Property Name="ChargeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FlatId" Type="int" Nullable="false" />
+          <Property Name="Period" Type="date" Nullable="false" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Debt">
+          <Key>
+            <PropertyRef Name="DebtId" />
+          </Key>
+          <Property Name="DebtId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FlatId" Type="int" Nullable="false" />
+          <Property Name="AsOfDate" Type="date" Nullable="false" />
+          <Property Name="WaterDebt" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="ElectricityDebt" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TotalDebt" Type="decimal" Precision="19" Scale="2" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="EmployeeId" />
+          </Key>
+          <Property Name="EmployeeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="Position" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Flat">
+          <Key>
+            <PropertyRef Name="FlatId" />
+          </Key>
+          <Property Name="FlatId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HouseId" Type="int" Nullable="false" />
+          <Property Name="FlatNumber" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FlatOwner">
+          <Key>
+            <PropertyRef Name="FlatOwnerId" />
+          </Key>
+          <Property Name="FlatOwnerId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FlatId" Type="int" Nullable="false" />
+          <Property Name="OwnerId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="House">
+          <Key>
+            <PropertyRef Name="HouseId" />
+          </Key>
+          <Property Name="HouseId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="ManagementStartDate" Type="date" Nullable="false" />
+          <Property Name="Floors" Type="int" Nullable="false" />
+          <Property Name="TotalFlats" Type="int" Nullable="false" />
+          <Property Name="YearBuilt" Type="int" Nullable="false" />
+          <Property Name="TotalArea" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Owner">
+          <Key>
+            <PropertyRef Name="OwnerId" />
+          </Key>
+          <Property Name="OwnerId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Payment">
+          <Key>
+            <PropertyRef Name="PaymentId" />
+          </Key>
+          <Property Name="PaymentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FlatId" Type="int" Nullable="false" />
+          <Property Name="PaymentDate" Type="date" Nullable="false" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Request">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FlatId" Type="int" Nullable="false" />
+          <Property Name="ApplicantName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="ApplicantPhone" Type="nvarchar" MaxLength="20" />
+          <Property Name="ProblemDescription" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="EmployeeId" Type="int" />
+          <Property Name="RequestStatusId" Type="int" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+          <Property Name="UpdatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="RequestStatus">
+          <Key>
+            <PropertyRef Name="RequestStatusId" />
+          </Key>
+          <Property Name="RequestStatusId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Charge__FlatId__60A75C0F">
+          <End Role="Flat" Type="Self.Flat" Multiplicity="1" />
+          <End Role="Charge" Type="Self.Charge" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Flat">
+              <PropertyRef Name="FlatId" />
+            </Principal>
+            <Dependent Role="Charge">
+              <PropertyRef Name="FlatId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Debt__FlatId__68487DD7">
+          <End Role="Flat" Type="Self.Flat" Multiplicity="1" />
+          <End Role="Debt" Type="Self.Debt" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Flat">
+              <PropertyRef Name="FlatId" />
+            </Principal>
+            <Dependent Role="Debt">
+              <PropertyRef Name="FlatId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Flat__HouseId__4D94879B">
+          <End Role="House" Type="Self.House" Multiplicity="1" />
+          <End Role="Flat" Type="Self.Flat" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="House">
+              <PropertyRef Name="HouseId" />
+            </Principal>
+            <Dependent Role="Flat">
+              <PropertyRef Name="HouseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__FlatOwner__FlatI__534D60F1">
+          <End Role="Flat" Type="Self.Flat" Multiplicity="1" />
+          <End Role="FlatOwner" Type="Self.FlatOwner" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Flat">
+              <PropertyRef Name="FlatId" />
+            </Principal>
+            <Dependent Role="FlatOwner">
+              <PropertyRef Name="FlatId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__FlatOwner__Owner__5441852A">
+          <End Role="Owner" Type="Self.Owner" Multiplicity="1" />
+          <End Role="FlatOwner" Type="Self.FlatOwner" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Owner">
+              <PropertyRef Name="OwnerId" />
+            </Principal>
+            <Dependent Role="FlatOwner">
+              <PropertyRef Name="OwnerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Payment__FlatId__6383C8BA">
+          <End Role="Flat" Type="Self.Flat" Multiplicity="1" />
+          <End Role="Payment" Type="Self.Payment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Flat">
+              <PropertyRef Name="FlatId" />
+            </Principal>
+            <Dependent Role="Payment">
+              <PropertyRef Name="FlatId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Request__Employe__5CD6CB2B">
+          <End Role="Employee" Type="Self.Employee" Multiplicity="0..1" />
+          <End Role="Request" Type="Self.Request" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="EmployeeId" />
+            </Principal>
+            <Dependent Role="Request">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Request__FlatId__5BE2A6F2">
+          <End Role="Flat" Type="Self.Flat" Multiplicity="1" />
+          <End Role="Request" Type="Self.Request" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Flat">
+              <PropertyRef Name="FlatId" />
+            </Principal>
+            <Dependent Role="Request">
+              <PropertyRef Name="FlatId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Request__Request__5DCAEF64">
+          <End Role="RequestStatus" Type="Self.RequestStatus" Multiplicity="1" />
+          <End Role="Request" Type="Self.Request" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RequestStatus">
+              <PropertyRef Name="RequestStatusId" />
+            </Principal>
+            <Dependent Role="Request">
+              <PropertyRef Name="RequestStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище ManagementCompDBModelContainer">
+          <EntitySet Name="Charge" EntityType="Self.Charge" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Debt" EntityType="Self.Debt" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Employee" EntityType="Self.Employee" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Flat" EntityType="Self.Flat" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FlatOwner" EntityType="Self.FlatOwner" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="House" EntityType="Self.House" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Owner" EntityType="Self.Owner" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Payment" EntityType="Self.Payment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Request" EntityType="Self.Request" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RequestStatus" EntityType="Self.RequestStatus" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Charge__FlatId__60A75C0F" Association="Self.FK__Charge__FlatId__60A75C0F">
+            <End Role="Flat" EntitySet="Flat" />
+            <End Role="Charge" EntitySet="Charge" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Debt__FlatId__68487DD7" Association="Self.FK__Debt__FlatId__68487DD7">
+            <End Role="Flat" EntitySet="Flat" />
+            <End Role="Debt" EntitySet="Debt" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Flat__HouseId__4D94879B" Association="Self.FK__Flat__HouseId__4D94879B">
+            <End Role="House" EntitySet="House" />
+            <End Role="Flat" EntitySet="Flat" />
+          </AssociationSet>
+          <AssociationSet Name="FK__FlatOwner__FlatI__534D60F1" Association="Self.FK__FlatOwner__FlatI__534D60F1">
+            <End Role="Flat" EntitySet="Flat" />
+            <End Role="FlatOwner" EntitySet="FlatOwner" />
+          </AssociationSet>
+          <AssociationSet Name="FK__FlatOwner__Owner__5441852A" Association="Self.FK__FlatOwner__Owner__5441852A">
+            <End Role="Owner" EntitySet="Owner" />
+            <End Role="FlatOwner" EntitySet="FlatOwner" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Payment__FlatId__6383C8BA" Association="Self.FK__Payment__FlatId__6383C8BA">
+            <End Role="Flat" EntitySet="Flat" />
+            <End Role="Payment" EntitySet="Payment" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Request__Employe__5CD6CB2B" Association="Self.FK__Request__Employe__5CD6CB2B">
+            <End Role="Employee" EntitySet="Employee" />
+            <End Role="Request" EntitySet="Request" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Request__FlatId__5BE2A6F2" Association="Self.FK__Request__FlatId__5BE2A6F2">
+            <End Role="Flat" EntitySet="Flat" />
+            <End Role="Request" EntitySet="Request" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Request__Request__5DCAEF64" Association="Self.FK__Request__Request__5DCAEF64">
+            <End Role="RequestStatus" EntitySet="RequestStatus" />
+            <End Role="Request" EntitySet="Request" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ManagementCompDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Charge">
+          <Key>
+            <PropertyRef Name="ChargeId" />
+          </Key>
+          <Property Name="ChargeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FlatId" Type="Int32" Nullable="false" />
+          <Property Name="Period" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <NavigationProperty Name="Flat" Relationship="Self.FK__Charge__FlatId__60A75C0F" FromRole="Charge" ToRole="Flat" />
+        </EntityType>
+        <EntityType Name="Debt">
+          <Key>
+            <PropertyRef Name="DebtId" />
+          </Key>
+          <Property Name="DebtId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FlatId" Type="Int32" Nullable="false" />
+          <Property Name="AsOfDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="WaterDebt" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="ElectricityDebt" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TotalDebt" Type="Decimal" Precision="19" Scale="2" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="Flat" Relationship="Self.FK__Debt__FlatId__68487DD7" FromRole="Debt" ToRole="Flat" />
+        </EntityType>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="EmployeeId" />
+          </Key>
+          <Property Name="EmployeeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Position" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Request" Relationship="Self.FK__Request__Employe__5CD6CB2B" FromRole="Employee" ToRole="Request" />
+        </EntityType>
+        <EntityType Name="Flat">
+          <Key>
+            <PropertyRef Name="FlatId" />
+          </Key>
+          <Property Name="FlatId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HouseId" Type="Int32" Nullable="false" />
+          <Property Name="FlatNumber" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Charge" Relationship="Self.FK__Charge__FlatId__60A75C0F" FromRole="Flat" ToRole="Charge" />
+          <NavigationProperty Name="Debt" Relationship="Self.FK__Debt__FlatId__68487DD7" FromRole="Flat" ToRole="Debt" />
+          <NavigationProperty Name="House" Relationship="Self.FK__Flat__HouseId__4D94879B" FromRole="Flat" ToRole="House" />
+          <NavigationProperty Name="FlatOwner" Relationship="Self.FK__FlatOwner__FlatI__534D60F1" FromRole="Flat" ToRole="FlatOwner" />
+          <NavigationProperty Name="Payment" Relationship="Self.FK__Payment__FlatId__6383C8BA" FromRole="Flat" ToRole="Payment" />
+          <NavigationProperty Name="Request" Relationship="Self.FK__Request__FlatId__5BE2A6F2" FromRole="Flat" ToRole="Request" />
+        </EntityType>
+        <EntityType Name="FlatOwner">
+          <Key>
+            <PropertyRef Name="FlatOwnerId" />
+          </Key>
+          <Property Name="FlatOwnerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FlatId" Type="Int32" Nullable="false" />
+          <Property Name="OwnerId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Flat" Relationship="Self.FK__FlatOwner__FlatI__534D60F1" FromRole="FlatOwner" ToRole="Flat" />
+          <NavigationProperty Name="Owner" Relationship="Self.FK__FlatOwner__Owner__5441852A" FromRole="FlatOwner" ToRole="Owner" />
+        </EntityType>
+        <EntityType Name="House">
+          <Key>
+            <PropertyRef Name="HouseId" />
+          </Key>
+          <Property Name="HouseId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ManagementStartDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Floors" Type="Int32" Nullable="false" />
+          <Property Name="TotalFlats" Type="Int32" Nullable="false" />
+          <Property Name="YearBuilt" Type="Int32" Nullable="false" />
+          <Property Name="TotalArea" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="Flat" Relationship="Self.FK__Flat__HouseId__4D94879B" FromRole="House" ToRole="Flat" />
+        </EntityType>
+        <EntityType Name="Owner">
+          <Key>
+            <PropertyRef Name="OwnerId" />
+          </Key>
+          <Property Name="OwnerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="FlatOwner" Relationship="Self.FK__FlatOwner__Owner__5441852A" FromRole="Owner" ToRole="FlatOwner" />
+        </EntityType>
+        <EntityType Name="Payment">
+          <Key>
+            <PropertyRef Name="PaymentId" />
+          </Key>
+          <Property Name="PaymentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FlatId" Type="Int32" Nullable="false" />
+          <Property Name="PaymentDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <NavigationProperty Name="Flat" Relationship="Self.FK__Payment__FlatId__6383C8BA" FromRole="Payment" ToRole="Flat" />
+        </EntityType>
+        <EntityType Name="Request">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FlatId" Type="Int32" Nullable="false" />
+          <Property Name="ApplicantName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ApplicantPhone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ProblemDescription" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EmployeeId" Type="Int32" />
+          <Property Name="RequestStatusId" Type="Int32" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Employee" Relationship="Self.FK__Request__Employe__5CD6CB2B" FromRole="Request" ToRole="Employee" />
+          <NavigationProperty Name="Flat" Relationship="Self.FK__Request__FlatId__5BE2A6F2" FromRole="Request" ToRole="Flat" />
+          <NavigationProperty Name="RequestStatus" Relationship="Self.FK__Request__Request__5DCAEF64" FromRole="Request" ToRole="RequestStatus" />
+        </EntityType>
+        <EntityType Name="RequestStatus">
+          <Key>
+            <PropertyRef Name="RequestStatusId" />
+          </Key>
+          <Property Name="RequestStatusId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Request" Relationship="Self.FK__Request__Request__5DCAEF64" FromRole="RequestStatus" ToRole="Request" />
+        </EntityType>
+        <Association Name="FK__Charge__FlatId__60A75C0F">
+          <End Role="Flat" Type="Self.Flat" Multiplicity="1" />
+          <End Role="Charge" Type="Self.Charge" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Flat">
+              <PropertyRef Name="FlatId" />
+            </Principal>
+            <Dependent Role="Charge">
+              <PropertyRef Name="FlatId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Debt__FlatId__68487DD7">
+          <End Role="Flat" Type="Self.Flat" Multiplicity="1" />
+          <End Role="Debt" Type="Self.Debt" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Flat">
+              <PropertyRef Name="FlatId" />
+            </Principal>
+            <Dependent Role="Debt">
+              <PropertyRef Name="FlatId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Request__Employe__5CD6CB2B">
+          <End Role="Employee" Type="Self.Employee" Multiplicity="0..1" />
+          <End Role="Request" Type="Self.Request" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="EmployeeId" />
+            </Principal>
+            <Dependent Role="Request">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Flat__HouseId__4D94879B">
+          <End Role="House" Type="Self.House" Multiplicity="1" />
+          <End Role="Flat" Type="Self.Flat" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="House">
+              <PropertyRef Name="HouseId" />
+            </Principal>
+            <Dependent Role="Flat">
+              <PropertyRef Name="HouseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__FlatOwner__FlatI__534D60F1">
+          <End Role="Flat" Type="Self.Flat" Multiplicity="1" />
+          <End Role="FlatOwner" Type="Self.FlatOwner" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Flat">
+              <PropertyRef Name="FlatId" />
+            </Principal>
+            <Dependent Role="FlatOwner">
+              <PropertyRef Name="FlatId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Payment__FlatId__6383C8BA">
+          <End Role="Flat" Type="Self.Flat" Multiplicity="1" />
+          <End Role="Payment" Type="Self.Payment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Flat">
+              <PropertyRef Name="FlatId" />
+            </Principal>
+            <Dependent Role="Payment">
+              <PropertyRef Name="FlatId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Request__FlatId__5BE2A6F2">
+          <End Role="Flat" Type="Self.Flat" Multiplicity="1" />
+          <End Role="Request" Type="Self.Request" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Flat">
+              <PropertyRef Name="FlatId" />
+            </Principal>
+            <Dependent Role="Request">
+              <PropertyRef Name="FlatId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__FlatOwner__Owner__5441852A">
+          <End Role="Owner" Type="Self.Owner" Multiplicity="1" />
+          <End Role="FlatOwner" Type="Self.FlatOwner" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Owner">
+              <PropertyRef Name="OwnerId" />
+            </Principal>
+            <Dependent Role="FlatOwner">
+              <PropertyRef Name="OwnerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Request__Request__5DCAEF64">
+          <End Role="RequestStatus" Type="Self.RequestStatus" Multiplicity="1" />
+          <End Role="Request" Type="Self.Request" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RequestStatus">
+              <PropertyRef Name="RequestStatusId" />
+            </Principal>
+            <Dependent Role="Request">
+              <PropertyRef Name="RequestStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ManagementCompanyDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Charge" EntityType="Self.Charge" />
+          <EntitySet Name="Debt" EntityType="Self.Debt" />
+          <EntitySet Name="Employee" EntityType="Self.Employee" />
+          <EntitySet Name="Flat" EntityType="Self.Flat" />
+          <EntitySet Name="FlatOwner" EntityType="Self.FlatOwner" />
+          <EntitySet Name="House" EntityType="Self.House" />
+          <EntitySet Name="Owner" EntityType="Self.Owner" />
+          <EntitySet Name="Payment" EntityType="Self.Payment" />
+          <EntitySet Name="Request" EntityType="Self.Request" />
+          <EntitySet Name="RequestStatus" EntityType="Self.RequestStatus" />
+          <AssociationSet Name="FK__Charge__FlatId__60A75C0F" Association="Self.FK__Charge__FlatId__60A75C0F">
+            <End Role="Flat" EntitySet="Flat" />
+            <End Role="Charge" EntitySet="Charge" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Debt__FlatId__68487DD7" Association="Self.FK__Debt__FlatId__68487DD7">
+            <End Role="Flat" EntitySet="Flat" />
+            <End Role="Debt" EntitySet="Debt" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Request__Employe__5CD6CB2B" Association="Self.FK__Request__Employe__5CD6CB2B">
+            <End Role="Employee" EntitySet="Employee" />
+            <End Role="Request" EntitySet="Request" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Flat__HouseId__4D94879B" Association="Self.FK__Flat__HouseId__4D94879B">
+            <End Role="House" EntitySet="House" />
+            <End Role="Flat" EntitySet="Flat" />
+          </AssociationSet>
+          <AssociationSet Name="FK__FlatOwner__FlatI__534D60F1" Association="Self.FK__FlatOwner__FlatI__534D60F1">
+            <End Role="Flat" EntitySet="Flat" />
+            <End Role="FlatOwner" EntitySet="FlatOwner" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Payment__FlatId__6383C8BA" Association="Self.FK__Payment__FlatId__6383C8BA">
+            <End Role="Flat" EntitySet="Flat" />
+            <End Role="Payment" EntitySet="Payment" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Request__FlatId__5BE2A6F2" Association="Self.FK__Request__FlatId__5BE2A6F2">
+            <End Role="Flat" EntitySet="Flat" />
+            <End Role="Request" EntitySet="Request" />
+          </AssociationSet>
+          <AssociationSet Name="FK__FlatOwner__Owner__5441852A" Association="Self.FK__FlatOwner__Owner__5441852A">
+            <End Role="Owner" EntitySet="Owner" />
+            <End Role="FlatOwner" EntitySet="FlatOwner" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Request__Request__5DCAEF64" Association="Self.FK__Request__Request__5DCAEF64">
+            <End Role="RequestStatus" EntitySet="RequestStatus" />
+            <End Role="Request" EntitySet="Request" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище ManagementCompDBModelContainer" CdmEntityContainer="ManagementCompanyDBEntities">
+          <EntitySetMapping Name="Charge">
+            <EntityTypeMapping TypeName="ManagementCompDBModel.Charge">
+              <MappingFragment StoreEntitySet="Charge">
+                <ScalarProperty Name="ChargeId" ColumnName="ChargeId" />
+                <ScalarProperty Name="FlatId" ColumnName="FlatId" />
+                <ScalarProperty Name="Period" ColumnName="Period" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Debt">
+            <EntityTypeMapping TypeName="ManagementCompDBModel.Debt">
+              <MappingFragment StoreEntitySet="Debt">
+                <ScalarProperty Name="DebtId" ColumnName="DebtId" />
+                <ScalarProperty Name="FlatId" ColumnName="FlatId" />
+                <ScalarProperty Name="AsOfDate" ColumnName="AsOfDate" />
+                <ScalarProperty Name="WaterDebt" ColumnName="WaterDebt" />
+                <ScalarProperty Name="ElectricityDebt" ColumnName="ElectricityDebt" />
+                <ScalarProperty Name="TotalDebt" ColumnName="TotalDebt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Employee">
+            <EntityTypeMapping TypeName="ManagementCompDBModel.Employee">
+              <MappingFragment StoreEntitySet="Employee">
+                <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Position" ColumnName="Position" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Flat">
+            <EntityTypeMapping TypeName="ManagementCompDBModel.Flat">
+              <MappingFragment StoreEntitySet="Flat">
+                <ScalarProperty Name="FlatId" ColumnName="FlatId" />
+                <ScalarProperty Name="HouseId" ColumnName="HouseId" />
+                <ScalarProperty Name="FlatNumber" ColumnName="FlatNumber" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FlatOwner">
+            <EntityTypeMapping TypeName="ManagementCompDBModel.FlatOwner">
+              <MappingFragment StoreEntitySet="FlatOwner">
+                <ScalarProperty Name="FlatOwnerId" ColumnName="FlatOwnerId" />
+                <ScalarProperty Name="FlatId" ColumnName="FlatId" />
+                <ScalarProperty Name="OwnerId" ColumnName="OwnerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="House">
+            <EntityTypeMapping TypeName="ManagementCompDBModel.House">
+              <MappingFragment StoreEntitySet="House">
+                <ScalarProperty Name="HouseId" ColumnName="HouseId" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="ManagementStartDate" ColumnName="ManagementStartDate" />
+                <ScalarProperty Name="Floors" ColumnName="Floors" />
+                <ScalarProperty Name="TotalFlats" ColumnName="TotalFlats" />
+                <ScalarProperty Name="YearBuilt" ColumnName="YearBuilt" />
+                <ScalarProperty Name="TotalArea" ColumnName="TotalArea" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Owner">
+            <EntityTypeMapping TypeName="ManagementCompDBModel.Owner">
+              <MappingFragment StoreEntitySet="Owner">
+                <ScalarProperty Name="OwnerId" ColumnName="OwnerId" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Payment">
+            <EntityTypeMapping TypeName="ManagementCompDBModel.Payment">
+              <MappingFragment StoreEntitySet="Payment">
+                <ScalarProperty Name="PaymentId" ColumnName="PaymentId" />
+                <ScalarProperty Name="FlatId" ColumnName="FlatId" />
+                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Request">
+            <EntityTypeMapping TypeName="ManagementCompDBModel.Request">
+              <MappingFragment StoreEntitySet="Request">
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="FlatId" ColumnName="FlatId" />
+                <ScalarProperty Name="ApplicantName" ColumnName="ApplicantName" />
+                <ScalarProperty Name="ApplicantPhone" ColumnName="ApplicantPhone" />
+                <ScalarProperty Name="ProblemDescription" ColumnName="ProblemDescription" />
+                <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+                <ScalarProperty Name="RequestStatusId" ColumnName="RequestStatusId" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="UpdatedAt" ColumnName="UpdatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RequestStatus">
+            <EntityTypeMapping TypeName="ManagementCompDBModel.RequestStatus">
+              <MappingFragment StoreEntitySet="RequestStatus">
+                <ScalarProperty Name="RequestStatusId" ColumnName="RequestStatusId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
